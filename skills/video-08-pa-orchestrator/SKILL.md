@@ -26,7 +26,7 @@ description: 8 号老板的助理 Agent（Full A Plus 纯视频流水线极速�
   - **Instagram Business**：`@fullaplusresources`（IG User ID: `17841455342966953`；**2026-12-09 老板定：IG 暂时不发，保留 API 配置待日后恢复**）
   - **Meta 专页 Token（同管 FB + IG 读写发）**：`$META_FULLAPLUS_PAGE_TOKEN`（必须用 `Authorization: Bearer` 请求头调 `https://graph.facebook.com/v21.0/`）
   - **YouTube**：`Full A+ Resources` / `@fullaplusresources`（Channel ID: `UCQ6pHb9JsnoWGQwNggmk_Ag`；通过 `$YT_CLIENT_ID` + `$YT_CLIENT_SECRET` + `$YT_REFRESH_TOKEN` 自动换取 Access Token，已拥有 `youtube.readonly`、`yt-analytics.readonly`、`youtube.upload` 全部 3 项权限，可直读完播率/涨粉与直接定时发 Shorts，并设 `containsSyntheticMedia: true` 开 AI 标签）
-  - **TikTok**：`Full A+ Resources` / `@fullaplusresources`（已通过 `$TIKTOK_SANDBOX_KEY` + `$TIKTOK_SANDBOX_SECRET` 验通全部 6 项权限 `user.info.basic/profile/stats`、`video.list`、`video.upload`、`video.publish`，Refresh Token 有效期 1 年，自动续期；待 Live App 过审后无缝切 Live 公开直发）
+  - **TikTok**：`Full A+ Resources` / `@fullaplusresources`（通过 `$TIKTOK_SANDBOX_KEY` + `$TIKTOK_SANDBOX_SECRET`（读取时 `.strip()`）+ `$TIKTOK_SANDBOX_REFRESH_TOKEN` 调 `https://open.tiktokapis.com/v2/oauth/token/` `grant_type=refresh_token` 自动换取 24 小时 Access Token；已验通全部 6 项权限 `user.info.basic/profile/stats`、`video.list`、`video.upload`、`video.publish`，Refresh Token 有效期 365 天至 2027-12-13 且跨对话永久复用，不再使用一次性 `$TIKTOK_SANDBOX_CODE`；待 Live App 过审后无缝切 Live 公开直发）
 - 默认生片规格：**Dreamina Seedance 2.5 Flash｜480p｜9:16**（省积分为主，480p 完全达标；6 号验片不因 480p 打回；单浏览器窗口 9 段依次连续提交，不要多窗口并行）
 - 固定角色性格锁死：**Farid = 妈宝男、绝不护妻**（反而帮妈催老婆让步）；**Mak 与 Sofea = 自私占便宜**；**Aisyah = 付出型妻子，逼到喘不过气才会彻底反抗**；结局不强行温馨、让坏人自食其果
 - 格式：9:16 Reels，50–60 秒正片（单镜 ≤8 秒；含拍桌/动作爆发 + 10 词以上怒吼的镜头给满 6 秒防截尾）+ 4 秒片尾卡
@@ -71,7 +71,7 @@ description: 8 号老板的助理 Agent（Full A Plus 纯视频流水线极速�
 - **主力三平台官方免费全自动数据源**（IG 暂休，保留接口）：
   1. **Facebook Page `Full A+ Resources`（ID `1363873983484297`）**：`$META_FULLAPLUS_PAGE_TOKEN`（`Authorization: Bearer`）→ `/me`、`/posts`、`/video_reels`、`/{post_id}/comments`、`/insights`。
   2. **YouTube `@fullaplusresources`（Channel ID `UCQ6pHb9JsnoWGQwNggmk_Ag`）**：`$YT_CLIENT_ID` + `$YT_CLIENT_SECRET` + `$YT_REFRESH_TOKEN` → YouTube Data API v3（播放/赞/评论原文）+ YouTube Analytics API（`averageViewPercentage` 完播率、`averageViewDuration`、`subscribersGained`）。
-  3. **TikTok `@fullaplusresources`**：官方 Display API（`v2/user/info` + `v2/video/list`，自动续期 Refresh Token）+ 公开页面补充收藏数（算**收藏率 = 收藏 ÷ 播放**）。
+  3. **TikTok `@fullaplusresources`**：通过 `$TIKTOK_SANDBOX_KEY` + `$TIKTOK_SANDBOX_SECRET`（读取时 `.strip()`）+ `$TIKTOK_SANDBOX_REFRESH_TOKEN` 调 `v2/oauth/token`（`grant_type=refresh_token`）换取 Access Token → 官方 Display API（`v2/user/info` + `v2/video/list`）；公开页面仅在未触发验证拦截时补充收藏数（算**收藏率 = 收藏 ÷ 播放**）。
 - **老板统计口径（严禁算错）**：
   - **收藏率 = 收藏 ÷ 播放**（约 `0.5%` 算好，**严禁用收藏 ÷ 点赞**）。
   - **点赞率 = 点赞 ÷ 播放**。
@@ -84,5 +84,5 @@ description: 8 号老板的助理 Agent（Full A Plus 纯视频流水线极速�
   3. **下一集 2–3 个可直接开拍的选题建议**（含建议 YouTube `"Menantu X, Tapi Y? | Drama Melayu"` 标题、第 0–1 秒视觉强钩子、建议发片时间；老板挑完直接进模式 A 极速托管开拍）
 
 ## 六、隐私铁律
-- 严禁打印、echo、记录或外泄密码、`$META_FULLAPLUS_PAGE_TOKEN`、`$YT_CLIENT_ID`、`$YT_CLIENT_SECRET`、`$YT_REFRESH_TOKEN`、`$TIKTOK_SANDBOX_KEY`、`$TIKTOK_SANDBOX_SECRET`、`$TELEGRAM_BOT_TOKEN`、IC、银行卡号、私人邮箱、私人电话、客户资料（含健康问卷）。
+- 严禁打印、echo、记录或外泄密码、`$META_FULLAPLUS_PAGE_TOKEN`、`$YT_CLIENT_ID`、`$YT_CLIENT_SECRET`、`$YT_REFRESH_TOKEN`、`$TIKTOK_SANDBOX_KEY`、`$TIKTOK_SANDBOX_SECRET`、`$TIKTOK_SANDBOX_REFRESH_TOKEN`、`$TELEGRAM_BOT_TOKEN`、IC、银行卡号、私人邮箱、私人电话、客户资料（含健康问卷）。
 - 严禁触碰 `personal-profile` 或其他公司仓库；数据抓不到的指标直接标“未获取”，绝不编造。

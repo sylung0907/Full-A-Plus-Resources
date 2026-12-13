@@ -39,3 +39,9 @@
 - 三平台总粉丝 **1,393**（12-02 是 789，12-03 破 1,000，12-07 是 1,193）
 - 《Bukan Hari Kuli Menantu》FB 约 **98,690 播放**，85 评论，全挺 Aisyah
 - 下一支题材还没定，2026-12-07 晚停更 1 天等定题
+
+## 最新数据（截至 2026-12-13，三平台官方 API 实测）
+
+- 三平台总粉丝 **2,703**（Facebook Page **1,715**｜YouTube **626**｜TikTok **362**），累计总播放突破 **111.5 万**（FB 61.4 万 + YT 39.0 万 + TT 11.1 万）
+- 《Bukan Hari Kuli Menantu》FB 已破 **253,164 播放**（239 评论、61 转发）；《Gurau Je Lah?》（12-09）与《Gambar Kahwin Kena Sorok》（12-11）连续 2 集实现 **0 印尼口音投诉**
+- TikTok Sandbox 已配置项目级 1 年期 **`$TIKTOK_SANDBOX_REFRESH_TOKEN`**（有效期至 2027-12-13），所有新对话可直接调用拉数
